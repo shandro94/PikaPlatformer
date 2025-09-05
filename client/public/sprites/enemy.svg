@@ -1,0 +1,24 @@
+<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Body -->
+  <ellipse cx="12" cy="16" rx="6" ry="4" fill="#6493EA"/>
+  
+  <!-- Head -->
+  <circle cx="12" cy="10" r="5" fill="#6493EA"/>
+  
+  <!-- Shell pattern -->
+  <circle cx="12" cy="10" r="4" fill="#4169E1" opacity="0.3"/>
+  <circle cx="12" cy="10" r="2.5" fill="#87CEEB" opacity="0.5"/>
+  
+  <!-- Eyes -->
+  <circle cx="10" cy="9" r="1" fill="#2A2A2A"/>
+  <circle cx="14" cy="9" r="1" fill="#2A2A2A"/>
+  <circle cx="10.3" cy="8.7" r="0.3" fill="#FFFFFF"/>
+  <circle cx="14.3" cy="8.7" r="0.3" fill="#FFFFFF"/>
+  
+  <!-- Mouth -->
+  <path d="M 10 12 Q 12 13 14 12" stroke="#2A2A2A" stroke-width="0.5" fill="none"/>
+  
+  <!-- Arms -->
+  <ellipse cx="7" cy="14" rx="1.5" ry="2" fill="#6493EA"/>
+  <ellipse cx="17" cy="14" rx="1.5" ry="2" fill="#6493EA"/>
+</svg>

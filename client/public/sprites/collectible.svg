@@ -1,0 +1,22 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <!-- Berry version -->
+  <g id="berry">
+    <circle cx="8" cy="8" r="6" fill="#FF69B4"/>
+    <circle cx="8" cy="8" r="4" fill="#FF1493" opacity="0.7"/>
+    <circle cx="6" cy="6" r="1" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="10" cy="6" r="0.5" fill="#FFFFFF" opacity="0.6"/>
+    
+    <!-- Stem -->
+    <rect x="7.5" y="3" width="1" height="2" fill="#228B22"/>
+    <ellipse cx="8" cy="3" rx="1.5" ry="0.5" fill="#228B22"/>
+  </g>
+  
+  <!-- Pokeball version (alternative) -->
+  <g id="pokeball" style="display: none;">
+    <circle cx="8" cy="8" r="6" fill="#FF0000"/>
+    <path d="M 2 8 L 14 8" stroke="#2A2A2A" stroke-width="1"/>
+    <path d="M 2 8 A 6 6 0 0 1 14 8" fill="#FFFFFF"/>
+    <circle cx="8" cy="8" r="2" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1"/>
+    <circle cx="8" cy="8" r="1" fill="#2A2A2A"/>
+  </g>
+</svg>
