@@ -3,10 +3,12 @@ import { Suspense, useEffect } from "react";
 import { KeyboardControls } from "@react-three/drei";
 import { useAudio } from "./lib/stores/useAudio";
 import { useGameState } from "./lib/stores/useGameState";
+import { useMobileInput } from "./lib/stores/useMobileInput";
 import GameCanvas from "./components/game/GameCanvas";
 import GameUI from "./components/game/GameUI";
 import Menu from "./components/game/Menu";
 import GameOver from "./components/game/GameOver";
+import MobileControls from "./components/game/MobileControls";
 import "@fontsource/inter";
 
 // Define control keys for the game
@@ -29,6 +31,7 @@ const controls = [
 function App() {
   const { gameState } = useGameState();
   const { setBackgroundMusic, setHitSound, setSuccessSound } = useAudio();
+  const { setLeftPressed, setRightPressed, setJumpPressed, setAttackPressed } = useMobileInput();
 
   // Initialize audio
   useEffect(() => {
@@ -83,6 +86,12 @@ function App() {
               </Suspense>
             </Canvas>
             <GameUI />
+            <MobileControls
+              onMoveLeft={setLeftPressed}
+              onMoveRight={setRightPressed}
+              onJump={setJumpPressed}
+              onAttack={setAttackPressed}
+            />
           </>
         )}
 

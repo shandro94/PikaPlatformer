@@ -3,6 +3,7 @@ import { useKeyboardControls } from "@react-three/drei";
 import { useEffect, useRef } from "react";
 import { useGameState } from "../../lib/stores/useGameState";
 import { useAudio } from "../../lib/stores/useAudio";
+import { useMobileInput } from "../../lib/stores/useMobileInput";
 import { GAME_CONSTANTS } from "../../lib/constants";
 import { checkAABBCollision } from "../../lib/gameUtils";
 import Player from "./Player";
@@ -21,6 +22,7 @@ enum Controls {
 
 export default function GameCanvas() {
   const [subscribe, getKeys] = useKeyboardControls<Controls>();
+  const mobileInput = useMobileInput();
   const {
     player,
     enemies,
@@ -53,21 +55,27 @@ export default function GameCanvas() {
   useFrame((state, delta) => {
     const keys = getKeys();
     
+    // Combine keyboard and mobile inputs
+    const leftPressed = keys.left || mobileInput.leftPressed;
+    const rightPressed = keys.right || mobileInput.rightPressed;
+    const jumpPressed = keys.jump || mobileInput.jumpPressed;
+    const attackPressed = keys.attack || mobileInput.attackPressed;
+    
     // Player movement
     let newVelX = player.velocityX * 0.8; // Friction
     let newVelY = player.velocityY + GAME_CONSTANTS.GRAVITY * delta * 60;
     
     // Horizontal movement
-    if (keys.left && !keys.right) {
+    if (leftPressed && !rightPressed) {
       newVelX = -GAME_CONSTANTS.MOVE_SPEED;
       updatePlayer({ facingRight: false });
-    } else if (keys.right && !keys.left) {
+    } else if (rightPressed && !leftPressed) {
       newVelX = GAME_CONSTANTS.MOVE_SPEED;
       updatePlayer({ facingRight: true });
     }
     
     // Jumping
-    if (keys.jump) {
+    if (jumpPressed) {
       if (player.isGrounded) {
         newVelY = GAME_CONSTANTS.JUMP_FORCE;
         updatePlayer({ canDoubleJump: true });
@@ -115,11 +123,11 @@ export default function GameCanvas() {
       velocityX: newVelX,
       velocityY: newVelY,
       isGrounded,
-      isAttacking: keys.attack
+      isAttacking: attackPressed
     });
     
     // Attack collision with enemies
-    if (keys.attack) {
+    if (attackPressed) {
       enemies.forEach(enemy => {
         const distance = Math.abs(player.x - enemy.x);
         if (distance < 2) {
@@ -159,7 +167,7 @@ export default function GameCanvas() {
         height: GAME_CONSTANTS.ENEMY_SIZE.height
       };
       
-      if (checkAABBCollision(playerBounds, enemyBounds) && !keys.attack) {
+      if (checkAABBCollision(playerBounds, enemyBounds) && !attackPressed) {
         const newHealth = player.health - 10;
         updatePlayer({ health: newHealth });
         playHit();

@@ -1,10 +1,12 @@
 import { useGameState } from "../../lib/stores/useGameState";
 import { useAudio } from "../../lib/stores/useAudio";
+import { useIsMobile } from "../../hooks/use-is-mobile";
 import { GAME_CONSTANTS } from "../../lib/constants";
 
 export default function GameUI() {
   const { player, score, level } = useGameState();
   const { toggleMute, isMuted } = useAudio();
+  const isMobile = useIsMobile();
   
   const healthPercent = (player.health / 100) * 100;
   
@@ -86,7 +88,7 @@ export default function GameUI() {
         </button>
       </div>
       
-      {/* Controls */}
+      {/* Controls - Only show on larger screens */}
       <div style={{
         position: 'absolute',
         bottom: '20px',
@@ -97,7 +99,8 @@ export default function GameUI() {
         padding: '15px',
         fontSize: '12px',
         fontFamily: 'Inter, sans-serif',
-        color: GAME_CONSTANTS.COLORS.DARK_GREY
+        color: GAME_CONSTANTS.COLORS.DARK_GREY,
+        display: isMobile ? 'none' : 'block'
       }}>
         <div><strong>CONTROLS:</strong></div>
         <div>A/D or ←/→ - Move</div>
@@ -105,6 +108,26 @@ export default function GameUI() {
         <div>X - Attack</div>
         <div>R - Restart</div>
       </div>
+      
+      {/* Mobile Instructions */}
+      {isMobile && (
+        <div style={{
+          position: 'absolute',
+          bottom: '20px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: 'rgba(255, 255, 255, 0.9)',
+          border: `2px solid ${GAME_CONSTANTS.COLORS.DARK_GREY}`,
+          borderRadius: '10px',
+          padding: '10px 20px',
+          fontSize: '12px',
+          fontFamily: 'Inter, sans-serif',
+          color: GAME_CONSTANTS.COLORS.DARK_GREY,
+          textAlign: 'center'
+        }}>
+          <div><strong>Use touch buttons to play!</strong></div>
+        </div>
+      )}
     </div>
   );
 }
