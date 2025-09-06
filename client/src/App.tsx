@@ -4,6 +4,7 @@ import { KeyboardControls } from "@react-three/drei";
 import { useAudio } from "./lib/stores/useAudio";
 import { useGameState } from "./lib/stores/useGameState";
 import { useMobileInput } from "./lib/stores/useMobileInput";
+import { useIsMobile } from "./hooks/use-is-mobile";
 import GameCanvas from "./components/game/GameCanvas";
 import GameUI from "./components/game/GameUI";
 import Menu from "./components/game/Menu";
@@ -32,6 +33,7 @@ function App() {
   const { gameState } = useGameState();
   const { setBackgroundMusic, setHitSound, setSuccessSound } = useAudio();
   const { setLeftPressed, setRightPressed, setJumpPressed, setAttackPressed } = useMobileInput();
+  const isMobile = useIsMobile();
 
   // Initialize audio
   useEffect(() => {
@@ -64,7 +66,7 @@ function App() {
           <>
             <Canvas
               camera={{
-                position: [0, 0, 10],
+                position: [0, 0, isMobile ? 22 : 18],
                 fov: 45,
                 near: 0.1,
                 far: 1000
