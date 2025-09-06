@@ -81,11 +81,12 @@ export default function GameCanvas() {
     
     if (jumpJustPressed) {
       if (player.isGrounded) {
+        // Can always jump when on ground
         newVelY = GAME_CONSTANTS.JUMP_FORCE;
-        updatePlayer({ canDoubleJump: true });
-      } else if (player.canDoubleJump) {
+      } else if (player.airJumpsRemaining > 0) {
+        // Can jump in air only if air jumps remain
         newVelY = GAME_CONSTANTS.DOUBLE_JUMP_FORCE;
-        updatePlayer({ canDoubleJump: false });
+        updatePlayer({ airJumpsRemaining: player.airJumpsRemaining - 1 });
       }
     }
     
@@ -128,7 +129,7 @@ export default function GameCanvas() {
       velocityY: newVelY,
       isGrounded,
       isAttacking: attackPressed,
-      canDoubleJump: isGrounded ? true : player.canDoubleJump // Reset double jump when grounded
+      airJumpsRemaining: isGrounded ? 1 : player.airJumpsRemaining // Reset air jumps when grounded
     });
     
     // Attack collision with enemies

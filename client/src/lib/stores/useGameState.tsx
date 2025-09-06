@@ -10,7 +10,7 @@ interface Player {
   velocityY: number;
   health: number;
   isGrounded: boolean;
-  canDoubleJump: boolean;
+  airJumpsRemaining: number;
   facingRight: boolean;
   isAttacking: boolean;
 }
@@ -71,7 +71,7 @@ const initialPlayer: Player = {
   velocityY: 0,
   health: 100,
   isGrounded: false,
-  canDoubleJump: true,
+  airJumpsRemaining: 1,
   facingRight: true,
   isAttacking: false,
 };
