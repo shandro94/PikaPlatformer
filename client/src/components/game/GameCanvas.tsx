@@ -79,14 +79,17 @@ export default function GameCanvas() {
     const jumpJustPressed = jumpPressed && !lastJumpState.current;
     lastJumpState.current = jumpPressed;
     
+    let airJumpsToConsume = 0;
     if (jumpJustPressed) {
       if (player.isGrounded) {
         // Can always jump when on ground
         newVelY = GAME_CONSTANTS.JUMP_FORCE;
+        console.log('Ground jump');
       } else if (player.airJumpsRemaining > 0) {
         // Can jump in air only if air jumps remain
         newVelY = GAME_CONSTANTS.DOUBLE_JUMP_FORCE;
-        updatePlayer({ airJumpsRemaining: player.airJumpsRemaining - 1 });
+        airJumpsToConsume = 1;
+        console.log('Air jump used, remaining:', player.airJumpsRemaining - 1);
       }
     }
     
@@ -122,6 +125,8 @@ export default function GameCanvas() {
     });
     
     // Update player
+    const newAirJumps = isGrounded ? 1 : player.airJumpsRemaining - airJumpsToConsume;
+    
     updatePlayer({
       x: newX,
       y: newY,
@@ -129,7 +134,7 @@ export default function GameCanvas() {
       velocityY: newVelY,
       isGrounded,
       isAttacking: attackPressed,
-      airJumpsRemaining: isGrounded ? 1 : player.airJumpsRemaining // Reset air jumps when grounded
+      airJumpsRemaining: newAirJumps
     });
     
     // Attack collision with enemies
