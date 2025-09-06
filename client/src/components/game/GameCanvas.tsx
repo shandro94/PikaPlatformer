@@ -39,6 +39,7 @@ export default function GameCanvas() {
   
   const { playHit, playSuccess, backgroundMusic, isMuted } = useAudio();
   const cameraRef = useRef<THREE.OrthographicCamera>();
+  const lastJumpState = useRef(false);
   
   // Start background music
   useEffect(() => {
@@ -74,8 +75,11 @@ export default function GameCanvas() {
       updatePlayer({ facingRight: true });
     }
     
-    // Jumping
-    if (jumpPressed) {
+    // Jumping - only trigger on fresh key press, not held
+    const jumpJustPressed = jumpPressed && !lastJumpState.current;
+    lastJumpState.current = jumpPressed;
+    
+    if (jumpJustPressed) {
       if (player.isGrounded) {
         newVelY = GAME_CONSTANTS.JUMP_FORCE;
         updatePlayer({ canDoubleJump: true });
@@ -123,7 +127,8 @@ export default function GameCanvas() {
       velocityX: newVelX,
       velocityY: newVelY,
       isGrounded,
-      isAttacking: attackPressed
+      isAttacking: attackPressed,
+      canDoubleJump: isGrounded ? true : player.canDoubleJump // Reset double jump when grounded
     });
     
     // Attack collision with enemies
