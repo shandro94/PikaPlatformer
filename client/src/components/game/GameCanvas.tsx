@@ -84,12 +84,10 @@ export default function GameCanvas() {
       if (player.isGrounded) {
         // Can always jump when on ground
         newVelY = GAME_CONSTANTS.JUMP_FORCE;
-        console.log('Ground jump');
       } else if (player.airJumpsRemaining > 0) {
         // Can jump in air only if air jumps remain
         newVelY = GAME_CONSTANTS.DOUBLE_JUMP_FORCE;
         airJumpsToConsume = 1;
-        console.log('Air jump used, remaining:', player.airJumpsRemaining - 1);
       }
     }
     
@@ -99,6 +97,8 @@ export default function GameCanvas() {
     
     // Platform collision detection
     let isGrounded = false;
+    let correctedY = newY;
+    
     const playerBounds = {
       x: newX - GAME_CONSTANTS.PLAYER_SIZE.width / 2,
       y: newY - GAME_CONSTANTS.PLAYER_SIZE.height / 2,
@@ -118,7 +118,7 @@ export default function GameCanvas() {
         // Landing on top of platform
         if (player.velocityY <= 0 && player.y > platform.y + platform.height / 2) {
           newVelY = 0;
-          updatePlayer({ y: platform.y + platform.height / 2 + GAME_CONSTANTS.PLAYER_SIZE.height / 2 });
+          correctedY = platform.y + platform.height / 2 + GAME_CONSTANTS.PLAYER_SIZE.height / 2;
           isGrounded = true;
         }
       }
@@ -129,7 +129,7 @@ export default function GameCanvas() {
     
     updatePlayer({
       x: newX,
-      y: newY,
+      y: correctedY,
       velocityX: newVelX,
       velocityY: newVelY,
       isGrounded,
